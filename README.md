@@ -4,6 +4,16 @@ An AI-powered Business Intelligence Research Agent built with Next.js (App Route
 
 ---
 
+## Project Preview
+
+![Business Research Agent Dashboard](public/screenshots/dashboard-overview.png)
+*Main Business Intelligence Brief Generator workspace with sidebar navigation, company research input form (`Company Name`, optional `Website URL`, optional `Industry Hint`), and server-side `/api/research` execution controls.*
+
+![Six-Stage Agent Research Pipeline](public/screenshots/agent-pipeline.png)
+*Synchronous six-stage agent execution tracker (`Research Planning`, `Public Web Search`, `Evidence Collection`, `Business Analysis`, `Claim & Citation Verification`, and `Report Generation`) alongside the brief preview area.*
+
+---
+
 ## Problem Statement
 
 General-purpose chatbots frequently hallucinate company metrics, invent partnerships, and cite non-existent URLs when asked to research a business. This application solves that by separating **query planning**, **live web retrieval**, **business analysis**, **deterministic citation verification**, and **report generation** into distinct server-side stages—explicitly flagging unverified or contradicted claims instead of guessing.
@@ -70,12 +80,6 @@ business-research-agent/
 4. **Business Analysis (`agents/business-analyst.ts`):** Wraps snippets in `<untrusted_web_evidence>` delimiters, distinguishes `fact` vs `inference`, and outputs **exactly 3** growth opportunities.
 5. **Verification Agent (`agents/verification-agent.ts`):** Evaluates each claim as `verified`, `partially_verified`, `contradicted`, or `unverified`. Deterministic post-checks strip any fabricated source IDs and downgrade any claim with zero valid retrieved sources to `unverified`.
 6. **Report Generation (`agents/report-generator.ts`):** Produces the structured `BusinessResearchReport` and Markdown brief.
-
----
-
-## Dashboard Preview
-
-> *No live screenshots are included yet because live external API keys (`.env.local`) have not been configured in this workspace. Once you add your keys and run `npm run dev`, open `http://localhost:3000` to view the dashboard.*
 
 ---
 
@@ -146,7 +150,7 @@ npm run build   # Production build (next build --webpack)
 
 ## Vercel Deployment Instructions
 
-1. **Create a standalone Git repository** inside `business-research-agent` (currently this folder sits inside a parent `D:\projects` directory) and push to GitHub.
+1. **Push the standalone `business-research-agent` repository to GitHub.**
 2. **Import the repository in Vercel** (Framework Preset: **Next.js**).
 3. **Configure Environment Variables** in Vercel Project Settings:
    - `GEMINI_API_KEY`
